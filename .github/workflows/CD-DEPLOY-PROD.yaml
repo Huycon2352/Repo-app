@@ -98,7 +98,7 @@ jobs:
 
           tags: |
             ${{ env.AWS_ECR_REGISTRY }}/${{ steps.vars.outputs.ecr_repo }}:${{ github.sha }}
-            ${{ env.AWS_ECR_REGISTRY }}/${{ steps.vars.outputs.ecr_repo }}:prod-latest
+            ${{ env.AWS_ECR_REGISTRY }}/${{ steps.vars.outputs.ecr_repo }}:latest
 
           cache-from: type=gha
           cache-to: type=gha,mode=max
