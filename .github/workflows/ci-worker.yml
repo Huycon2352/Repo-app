@@ -1,6 +1,4 @@
-# name: CI-Service-Worker
 
-# on:
 #   workflow_dispatch:
 #     inputs:
 #       environment:

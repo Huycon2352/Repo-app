@@ -1,6 +1,4 @@
-# name: CI-Service-Vote
 
-# on:
 #   workflow_dispatch:
 #     inputs:
 #       environment:

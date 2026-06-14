@@ -1,20 +1,4 @@
-# name: CI-Service-Result
 
-# on:
-#   workflow_dispatch:
-#     inputs:
-#       environment:
-#         description: "Select environment"
-#         required: true
-#         default: "dev"
-#         type: choice
-#         options:
-#           - dev
-#           - prod
-#   pull_request:
-#     branches: [ main ]
-#     paths:
-#       - 'result/**'
 
 # jobs:
 #   sonar-scan:
