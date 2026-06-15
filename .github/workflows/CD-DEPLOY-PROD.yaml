@@ -16,9 +16,7 @@ env:
   GITOPS_REPO: ${{ vars.REPO_APP_OP }}
 
 jobs:
-  # =============================================================
   # JOB 1: DETECT CHANGED SERVICES
-  # =============================================================
   changes:
     runs-on: ubuntu-latest
 
@@ -42,9 +40,7 @@ jobs:
               - "result/**"
 
 
-  # =============================================================
   # JOB 2: BUILD IMAGE -> PUSH ECR -> UPDATE GITOPS
-  # =============================================================
   build-and-deploy:
     needs: changes
 
@@ -68,9 +64,9 @@ jobs:
           echo "path=./${{ matrix.service }}" >> $GITHUB_OUTPUT
           echo "ecr_repo=${{ matrix.service }}" >> $GITHUB_OUTPUT
 
-      # ==========================================================
+      
       # AWS LOGIN
-      # ==========================================================
+      
 
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
@@ -82,9 +78,9 @@ jobs:
       - name: Login Amazon ECR
         uses: aws-actions/amazon-ecr-login@v2
 
-      # ==========================================================
+      
       # DOCKER BUILDX
-      # ==========================================================
+      
 
       - name: Setup Docker Buildx
         uses: docker/setup-buildx-action@v3
@@ -103,9 +99,9 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      # ==========================================================
+      
       # INSTALL YQ 
-      # ==========================================================
+      
       - name: Install yq
         run: |
           sudo wget -q https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 \
@@ -114,9 +110,9 @@ jobs:
 
           yq --version
 
-      # ==========================================================
+      
       # UPDATE GITOPS REPO
-      # ==========================================================
+      
       - name: Update GitOps Manifest
         run: |
           # 1. Clone repository GitOps về thư mục 'gitops'

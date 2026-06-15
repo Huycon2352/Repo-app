@@ -55,9 +55,7 @@ jobs:
           # Chạy test và tự động xuất dữ liệu coverage (Đảm bảo package.json đã cấu hình script test)
           npm test -- --coverage --watchAll=false || echo "No tests specified"
 
-      # -------------------------------------------------------------
       # 3. QUÉT MÃ NGUỒN (SAST) VỚI SONARQUBE CLOUD
-      # -------------------------------------------------------------
       - name: SonarCloud Scan
         uses: SonarSource/sonarqube-scan-action@v5
         env:
@@ -77,9 +75,7 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      # -------------------------------------------------------------
       # 5. BUILD DOCKER IMAGE (CHỈ LƯU LOCAL RUNNER)
-      # -------------------------------------------------------------
       - name: Build Docker image
         uses: docker/build-push-action@v6
         with:
@@ -90,9 +86,7 @@ jobs:
           cache-from: type=gha 
           cache-to: type=gha,mode=max 
 
-      # -------------------------------------------------------------
       # 6. QUÉT BẢO MẬT DOCKER IMAGE (TRIVY IMAGE)
-      # -------------------------------------------------------------
       - name: Run Trivy vulnerability scanner on Image
         uses: aquasecurity/trivy-action@master
         with:
