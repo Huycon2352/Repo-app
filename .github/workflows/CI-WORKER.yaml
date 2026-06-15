@@ -27,7 +27,7 @@ env:
 
 jobs:
   # JOB 1: PHẦN XỬ LÝ .NET & SONARCLOUD SCAN (CHẠY SONG SONG)
-  dotnet-pipeline:
+  setup-test-scan-sonarq:
     runs-on: ubuntu-latest
 
     steps:
@@ -81,7 +81,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
   # JOB 2: PHẦN XỬ LÝ DOCKER & TRIVY SCAN (CHẠY SONG SONG)
-  docker-pipeline:
+  build-scan-trivy:
     runs-on: ubuntu-latest
 
     steps:
