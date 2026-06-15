@@ -21,6 +21,7 @@
 # COPY *.csproj .
 # RUN dotnet restore -a $TARGETARCH
 
+
 # COPY . .
 
 # RUN dotnet publish \
