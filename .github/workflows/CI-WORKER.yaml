@@ -67,7 +67,7 @@ jobs:
             -Dsonar.projectKey=${{ env.SONAR_PROJECT_KEY }}
             -Dsonar.organization=${{ env.SONAR_ORGANIZATION }}
             -Dsonar.projectBaseDir=${{ env.CONTEXT_PATH }}
-            -Dsonar.sources=.
+            -Dsonar.sources=./worker
             -Dsonar.exclusions=**/obj/**,**/bin/**
             -Dsonar.cs.opencover.reportsPaths=**/coverage.opencover.xml
             -X
