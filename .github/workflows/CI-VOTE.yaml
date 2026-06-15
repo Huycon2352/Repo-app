@@ -68,7 +68,7 @@ jobs:
             -Dsonar.projectKey=${{ env.SONAR_PROJECT_KEY }}
             -Dsonar.organization=${{ env.SONAR_ORGANIZATION }}
             -Dsonar.projectBaseDir=${{ env.CONTEXT_PATH }}
-            -Dsonar.sources=./vote
+            -Dsonar.sources=.
             -Dsonar.exclusions=**/tests/**
             -Dsonar.python.coverage.reportPaths=coverage.xml
             -X
