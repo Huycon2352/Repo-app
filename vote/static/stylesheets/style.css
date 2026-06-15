@@ -18,6 +18,7 @@ button{
   height: 50%;
 }
 
+
 button[type="submit"] {
   -webkit-appearance:none; -webkit-border-radius:0;
 }
