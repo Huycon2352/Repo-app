@@ -5,7 +5,7 @@ on:
 permissions:
   actions: write
   contents: read
-
+  
 jobs:
   sonar-scan:
     runs-on: ubuntu-latest
@@ -27,7 +27,7 @@ jobs:
             -Dsonar.projectKey=${{ env.SONAR_PROJECT_KEY }}
             -Dsonar.organization=${{ env.SONAR_ORGANIZATION }}
             -Dsonar.projectBaseDir=${{ env.CONTEXT_PATH }}
-            -Dsonar.sources=.
+            -Dsonar.sources=./vote
             -Dsonar.exclusions=**/obj/**,**/bin/**
             -Dsonar.cs.opencover.reportsPaths=**/coverage.opencover.xml
             -X

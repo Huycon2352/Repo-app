@@ -1,7 +1,7 @@
 name: (Test) CI result  
 on:
   workflow_dispatch:
-
+  
 permissions:
   actions: write
   contents: read
@@ -27,7 +27,7 @@ jobs:
             -Dsonar.projectKey=${{ env.SONAR_PROJECT_KEY }}
             -Dsonar.organization=${{ env.SONAR_ORGANIZATION }}
             -Dsonar.projectBaseDir=${{ env.CONTEXT_PATH }}
-            -Dsonar.sources=.
+            -Dsonar.sources=./result
             -Dsonar.exclusions=**/obj/**,**/bin/**
             -Dsonar.cs.opencover.reportsPaths=**/coverage.opencover.xml
             -X
