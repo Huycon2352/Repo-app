@@ -106,14 +106,13 @@ jobs:
           cache-to: type=gha,mode=max 
 
       # 6. QUÉT BẢO MẬT DOCKER IMAGE (TRIVY IMAGE)
-      - name: Trivy Scan
+      - name: Run Trivy vulnerability scanner on Image
         uses: aquasecurity/trivy-action@master
         with:
-          image-ref: '${{ secrets.DOCKER_USERNAME }}/worker:${{ github.sha }}'
+          image-ref: '${{ env.IMAGE_NAME }}:${{ github.sha }}'
           format: 'table'
-          exit-code: '1'
-          severity: 'HIGH,CRITICAL'
-          ignore-unfixed: true
+          exit-code: '1' # Đổi thành '1' để nếu dính lỗi bảo mật HIGH/CRITICAL thì dừng hệ thống ngay lập tức
+          severity: 'CRITICAL,HIGH'
 
       # Nếu job Docker hoặc Trivy này lỗi, lập tức dừng luôn job .NET đang chạy song song
       - name: Cancel workflow on failure
