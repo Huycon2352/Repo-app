@@ -17,12 +17,12 @@ jobs:
           SONAR_HOST_URL: ${{ vars.SONAR_URL }}
           SONAR_PROJECT_KEY: worker-service
           SONAR_ORGANIZATION: huycon2352code
-          WORKER_CONTEXT_PATH: ./worker
+          CONTEXT_PATH: ./worker
         with:
           args: >
             -Dsonar.projectKey=${{ env.SONAR_PROJECT_KEY }}
             -Dsonar.organization=${{ env.SONAR_ORGANIZATION }}
-            -Dsonar.projectBaseDir=${{ env.WORKER_CONTEXT_PATH }}
+            -Dsonar.projectBaseDir=${{ env.CONTEXT_PATH }}
             -Dsonar.sources=./worker
             -Dsonar.exclusions=**/obj/**,**/bin/**
             -Dsonar.cs.opencover.reportsPaths=**/coverage.opencover.xml
@@ -51,7 +51,7 @@ jobs:
       - name: Build image
         run: |
           docker build \
-            -t ${{ secrets.DOCKER_USERNAME }}/worker-app:${GITHUB_SHA} \
+            -t ${{ secrets.DOCKER_USERNAME }}/worker:${GITHUB_SHA} \
             ./worker
 
       - name: Trivy Scan
@@ -62,7 +62,7 @@ jobs:
             --severity HIGH,CRITICAL \
             --ignore-unfixed \
             --exit-code 1 \
-            ${{ secrets.DOCKER_USERNAME }}/worker-app:${GITHUB_SHA}
+            ${{ secrets.DOCKER_USERNAME }}/worker:${GITHUB_SHA}
 
       # Nếu bước Trivy lỗi, bước này sẽ chạy và hủy toàn bộ workflow ngay lập tức
       - name: Cancel workflow on failure
