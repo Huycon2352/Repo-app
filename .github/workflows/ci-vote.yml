@@ -2,6 +2,10 @@ name: (Test) CI vote
 on:
   workflow_dispatch:
 
+permissions:
+  actions: write
+  contents: read
+  
 jobs:
   sonar-scan:
     runs-on: ubuntu-latest
